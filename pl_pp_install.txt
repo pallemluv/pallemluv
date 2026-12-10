@@ -1,0 +1,158 @@
+<!-- PALLEMLUV preorder popup (start) -->
+<style>
+#plpp[hidden]{display:none!important}
+.plpp,.plpp *{box-sizing:border-box;margin:0}
+.plpp{position:fixed;inset:0;z-index:100000;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(0,0,0,.45);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);opacity:0;transition:opacity .35s ease;word-break:keep-all;font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Noto Sans KR","Hiragino Sans",sans-serif}
+.plpp.show{opacity:1}
+.plpp .card{position:relative;width:100%;max-width:360px;background:#fff;border-radius:22px;overflow:hidden;text-align:center;color:#111;transform:translateY(18px) scale(.98);transition:transform .45s cubic-bezier(.2,.8,.2,1);box-shadow:0 30px 80px rgba(0,0,0,.25)}
+.plpp.show .card{transform:none}
+.plpp .x{position:absolute;top:12px;right:12px;z-index:3;width:32px;height:32px;border:0;border-radius:50%;background:rgba(255,255,255,.85);cursor:pointer;padding:0}
+.plpp .x:before,.plpp .x:after{content:"";position:absolute;left:9px;right:9px;top:15.5px;height:1.3px;background:#111;transform:rotate(45deg)}
+.plpp .x:after{transform:rotate(-45deg)}
+.plpp .tag{position:absolute;top:16px;left:16px;z-index:3;font-size:10px;font-weight:600;letter-spacing:.2em;padding:6px 10px 6px 12px;background:#111;color:#fff;border-radius:980px}
+.plpp .ph{position:relative;aspect-ratio:1/1;background:#fff;overflow:hidden;margin-top:18px}
+.plpp .ph video,.plpp .ph .pst{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 36%;transform:scale(.94);transform-origin:50% 62%;opacity:0;transition:opacity .45s ease;pointer-events:none}
+.plpp .ph .on{opacity:1}
+.plpp .deg{position:absolute;left:16px;bottom:12px;z-index:2;font-size:9.5px;font-weight:600;letter-spacing:.24em;color:#86868b}
+.plpp .chips{display:flex;justify-content:center;align-items:center;gap:14px;margin-top:2px}
+.plpp .chips button{width:22px;height:22px;border-radius:50%;border:0;padding:0;cursor:pointer;background:none;position:relative}
+.plpp .chips button i{position:absolute;inset:4px;border-radius:50%}
+.plpp .chips button:after{content:"";position:absolute;inset:0;border-radius:50%;border:1px solid transparent;transition:border-color .3s}
+.plpp .chips button.on:after{border-color:#111}
+.plpp .cn{margin-top:6px;font-size:10px;font-weight:600;letter-spacing:.24em;text-indent:.24em;color:#86868b;height:12px}
+
+
+.plpp .body{padding:12px 26px 0}
+.plpp .ey{font-size:11px;font-weight:600;letter-spacing:.34em;text-indent:.34em;color:#111}
+.plpp h2{font-size:30px;line-height:1.05;font-weight:600;letter-spacing:-.025em;margin-top:10px}
+.plpp .lab{margin-top:18px;font-size:11px;font-weight:600;letter-spacing:.08em;color:#111}
+.plpp .was{margin-top:8px;font-size:13px;color:#86868b;font-variant-numeric:tabular-nums}
+.plpp .was s{text-decoration:line-through;text-decoration-color:#c8102e;text-decoration-thickness:1.5px}
+.plpp .was small{font-size:11px;margin-left:5px}
+.plpp .big{font-size:46px;line-height:1;font-weight:600;letter-spacing:-.035em;color:#c8102e;margin-top:6px;font-variant-numeric:tabular-nums}
+.plpp .clock{display:flex;align-items:center;justify-content:center;gap:10px;margin:18px auto 0;padding:11px 14px;background:#111;color:#fff;border-radius:14px;font-variant-numeric:tabular-nums}
+.plpp .clock span{font-size:11px;color:#a1a1a6;letter-spacing:.02em;text-align:left;line-height:1.35}
+.plpp .clock b{font-size:19px;font-weight:500;letter-spacing:.01em}
+.plpp .clock b em{font-style:normal;color:#ff2e43}
+.plpp .go{display:flex;align-items:center;justify-content:center;height:50px;margin-top:12px;background:#111;color:#fff;border-radius:980px;font-size:15px;font-weight:600;text-decoration:none;transition:transform .15s}
+.plpp .go:active{transform:scale(.98)}
+.plpp .ship{margin-top:11px;font-size:11.5px;color:#86868b}
+.plpp .foot{display:flex;margin-top:18px;border-top:1px solid #ececf0}
+.plpp .foot button{flex:1;height:46px;border:0;background:none;font-size:12.5px;color:#86868b;cursor:pointer}
+.plpp .foot button+button{border-left:1px solid #ececf0;color:#111;font-weight:500}
+
+/* compact (v2.1): always fits the visible phone screen */
+.plpp{padding:12px}
+.plpp .card{max-height:calc(100vh - 24px);max-height:calc(100dvh - 24px);overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;display:flex;flex-direction:column}
+.plpp .ph{flex:none;aspect-ratio:auto;height:min(64vw,34vh,300px);height:min(64vw,34dvh,300px);margin-top:14px}
+.plpp .ph video,.plpp .ph .pst{inset:auto;left:50%;top:50%;width:auto;height:142%;object-fit:contain;transform:translate(-50%,-49%)}
+.plpp .chips{gap:10px;margin-top:4px}
+.plpp .chips .cn{margin:0 0 0 4px;width:72px;text-align:left;font-size:9.5px;letter-spacing:.2em;text-indent:0;height:auto}
+.plpp .body{padding:8px 22px 0}
+.plpp h2{font-size:26px;margin-top:4px}
+.plpp .lab{margin-top:10px}
+.plpp .was{margin-top:5px;font-size:12px}
+.plpp .big{font-size:40px;margin-top:4px}
+.plpp .clock{margin-top:12px;padding:8px 12px;border-radius:12px}
+.plpp .clock b{font-size:17px}
+.plpp .go{height:46px;margin-top:9px;font-size:14.5px}
+.plpp .ship{margin-top:8px;font-size:11px}
+.plpp .foot{margin-top:12px;flex:none}
+.plpp .foot button{height:42px}
+@media (max-height:600px){.plpp .ph{height:min(56vw,27vh,220px);height:min(56vw,27dvh,220px)}.plpp h2{font-size:22px}.plpp .big{font-size:32px}.plpp .lab{margin-top:6px}.plpp .clock{margin-top:8px}.plpp .ship{display:none}}
+@media (min-width:768px) and (min-height:760px){.plpp .card{max-width:380px}.plpp .ph{height:320px}.plpp h2{font-size:30px}.plpp .big{font-size:46px}}
+</style>
+<div class="plpp" id="plpp" aria-modal="true" role="dialog" hidden>
+  <div class="card">
+    <span class="tag">PRE-ORDER</span>
+    <button class="x" type="button" aria-label="close"></button>
+    <div class="ph">
+      <img class="pst on" alt="" data-p="bk"><video data-c="bk" muted playsinline preload="auto"></video><video data-c="bd" muted playsinline preload="none"></video><video data-c="bl" muted playsinline preload="none"></video><span class="deg">360°</span>
+      </div>
+    <div class="chips"><button type="button" data-c="bk" class="on" aria-label="black"><i style="background:#111"></i></button><button type="button" data-c="bd" aria-label="burgundy"><i style="background:#6b1a24"></i></button><button type="button" data-c="bl" aria-label="sky blue"><i style="background:#9fb4cc"></i></button><span class="cn" id="pp-cn"></span></div>
+    <div class="body">
+      
+      <h2>P'ANEL HOODIE</h2>
+      <div class="lab" id="pp-lab"></div>
+      <div class="was" id="pp-was"></div>
+      <div class="big" id="pp-big"></div>
+      <div class="clock"><span id="pp-cl"></span><b id="pp-t"></b></div>
+      <a class="go" id="pp-go" href="/product/detail.html?product_no=110"></a>
+      <div class="ship" id="pp-ship"></div>
+    </div>
+    <div class="foot"><button type="button" id="pp-today"></button><button type="button" id="pp-close"></button></div>
+  </div>
+</div>
+<script>
+(function(){
+  var LANG = "ko";                       /* ko / en / jp — fixed per mall */
+  var VID = {bk:"https://pallemluv.github.io/pallemluv/pl_pp360_bk.mp4",bd:"https://pallemluv.github.io/pallemluv/pl_pp360_bd.mp4",bl:"https://pallemluv.github.io/pallemluv/pl_pp360_bl.mp4"}, POSTER = {bk:"https://pallemluv.github.io/pallemluv/pl_pp360_bk.jpg",bd:"https://pallemluv.github.io/pallemluv/pl_pp360_bd.jpg",bl:"https://pallemluv.github.io/pallemluv/pl_pp360_bl.jpg"};
+  /* stage ends (KST 0:00) : 12/18, 12/26, 1/3, 1/11(close) */
+  var END = [Date.UTC(2026,11,17,15), Date.UTC(2026,11,25,15), Date.UTC(2027,0,2,15), Date.UTC(2027,0,10,15)];
+  var T = {
+    ko:{r:["79,000원",null,null,null], reg:"159,000원", lab:function(n){return "프리오더 혜택가 · "+n+"차"}, was:function(){return "정가 <s>"+this.reg+"</s><small>1/11부터</small>"},
+        cl:function(d){return d.m+"월 "+d.d+"일 0시<br>가격 인상까지"}, clLast:"프리오더<br>마감까지", day:"일", go:"프리오더 보러가기", ship:"1월 15일부터 순차 출고", today:"오늘 하루 보지 않기", close:"닫기", now:function(n){return n+"차 진행 중"}},
+    en:{r:["$59","$74","$89","$104"], reg:"$119", lab:function(n){return "PRE-ORDER PRICE · STAGE "+n}, was:function(){return "Regular <s>"+this.reg+"</s><small>from Jan 11</small>"},
+        cl:function(d){return "Price goes up<br>"+["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"][d.m-1]+" "+d.d+", 00:00 KST"}, clLast:"Pre-order<br>closes in", day:"d", go:"Shop the pre-order", ship:"Ships from January 15", today:"Don't show today", close:"Close", now:function(n){return "Stage "+n+" now open"}},
+    jp:{r:["¥8,900",null,null,null], reg:"¥18,800", lab:function(n){return "プレオーダー特別価格 · "+n+"次"}, was:function(){return "通常価格 <s>"+this.reg+"</s><small>1/11から</small>"},
+        cl:function(d){return d.m+"月"+d.d+"日 0時の<br>価格改定まで"}, clLast:"プレオーダー<br>締切まで", day:"日", go:"プレオーダーを見る", ship:"1月15日より順次発送", today:"今日は表示しない", close:"閉じる", now:function(n){return n+"次 受付中"}}
+  };
+  var KEY = "plpp_hide_" + LANG;
+  function kst(ms){var d=new Date(ms+9*3600e3);return {m:d.getUTCMonth()+1,d:d.getUTCDate()}}
+  function stage(){var n=Date.now();for(var i=0;i<END.length;i++){if(n<END[i])return i}return -1}
+  function $(id){return document.getElementById(id)}
+  var box=$("plpp"), timer=null;
+
+  function fill(){
+    var t=T[LANG], s=stage(); if(s<0) return false;
+    $("pp-lab").textContent=t.lab(s+1);
+    $("pp-was").innerHTML=t.was();
+    var p=t.r[s]; $("pp-big").textContent=p?p:t.now(s+1); $("pp-big").style.fontSize=p?"":"26px";
+    $("pp-cl").innerHTML = s<3 ? t.cl(kst(END[s])) : t.clLast;
+    $("pp-go").textContent=t.go; $("pp-go").onclick=function(){try{sessionStorage.setItem(KEY,"1")}catch(e){}}; $("pp-ship").textContent=t.ship;
+    $("pp-today").textContent=t.today; $("pp-close").textContent=t.close;
+    function tick(){var ms=END[s]-Date.now(); if(ms<0){fill();return}
+      var dd=Math.floor(ms/864e5), h=Math.floor(ms/36e5)%24, m=Math.floor(ms/6e4)%60, sc=Math.floor(ms/1e3)%60;
+      function z(n){return (n<10?"0":"")+n}
+      $("pp-t").innerHTML=dd+t.day+" "+z(h)+":"+z(m)+":<em>"+z(sc)+"</em>";}
+    clearInterval(timer); tick(); timer=setInterval(tick,1000);
+    return true;
+  }
+  var NAME={bk:"BLACK",bd:"BURGUNDY",bl:"SKY BLUE"}, ORD=["bk","bd","bl"], cur=0, auto=true;
+  function vid(c){return box.querySelector('video[data-c="'+c+'"]')}
+  function slides(){
+    var pst=box.querySelector(".pst"); if(!pst.src) pst.src=POSTER.bk;
+    ORD.forEach(function(c){var v=vid(c); v.muted=true; v.loop=false;
+      if(!v.getAttribute("src")) v.setAttribute("src",VID[c]);
+      v.onended=function(){ if(auto){ show((ORD.indexOf(c)+1)%3); } else { v.currentTime=0; v.play(); } };
+      v.oncanplay=function(){ if(ORD[cur]===c){ v.classList.add("on"); pst.classList.remove("on"); } };
+    });
+    var cs=box.querySelectorAll(".chips button");
+    for(var i=0;i<cs.length;i++){(function(i){cs[i].onclick=function(){auto=false;show(i)}})(i)}
+    auto=true; show(0);
+  }
+  function show(i){
+    var prev=ORD[cur]; cur=i; var c=ORD[i], v=vid(c);
+    var cs=box.querySelectorAll(".chips button"); for(var k=0;k<cs.length;k++) cs[k].className=k===i?"on":"";
+    $("pp-cn").textContent=NAME[c];
+    v.preload="auto"; try{v.currentTime=0}catch(e){}
+    var p=v.play(); if(p&&p.catch)p.catch(function(){});
+    if(v.readyState>=2) v.classList.add("on");
+    v.style.zIndex=1; if(prev!==c){var pv=vid(prev); pv.style.zIndex=0; setTimeout(function(){ if(ORD[cur]!==prev){pv.classList.remove("on"); pv.pause();} },450);}
+    var nx=vid(ORD[(i+1)%3]); if(nx.preload!=="auto") nx.preload="auto";
+  }  function open(){
+    if(!fill()) return;
+    box.hidden=false; slides();
+    requestAnimationFrame(function(){requestAnimationFrame(function(){box.className="plpp show"})});
+  }
+  function close(){try{sessionStorage.setItem(KEY,"1")}catch(e){} box.className="plpp"; clearInterval(timer); ORD.forEach(function(c){try{vid(c).pause()}catch(e){}}); setTimeout(function(){box.hidden=true},350)}
+  box.querySelector(".x").onclick=close; $("pp-close").onclick=close;
+  box.onclick=function(e){if(e.target===box)close()};
+  $("pp-today").onclick=function(){try{var d=new Date(Date.now()+9*3600e3);localStorage.setItem(KEY,d.toISOString().slice(0,10))}catch(e){} close()};
+  function hiddenToday(){try{var d=new Date(Date.now()+9*3600e3);return localStorage.getItem(KEY)===d.toISOString().slice(0,10)}catch(e){return false}}
+
+  var P=location.pathname, S=false; try{S=sessionStorage.getItem(KEY)==="1"}catch(e){}
+  if(!S && !hiddenToday() && !/^\/(order|member|myshop)\//.test(P) && !/(^|[?&])product_no=110(&|$)/.test(location.search.slice(1)) && !/^\/product\/[^\/]+\/110(\/|$)/.test(P) && !/\/surl\/P\/110(\/|$)/.test(P)) setTimeout(open,700);
+})();
+</script>
+<!-- PALLEMLUV preorder popup (end) -->
